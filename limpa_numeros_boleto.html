@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Remover caracteres não numéricos</title>
+    <title>Extrair apenas números</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -20,27 +20,43 @@
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             text-align: center;
+            width: 300px;
         }
-        input {
+        textarea {
+            width: 100%;
+            height: 100px;
             padding: 10px;
             font-size: 16px;
-            width: 200px;
-            margin-top: 10px;
+            resize: none;
+            margin-bottom: 10px;
+        }
+        .resultado {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            word-break: break-word;
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 5px;
+            min-height: 24px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Digite apenas números</h2>
-        <input type="text" id="campo" placeholder="Digite algo...">
+        <h2>Digite qualquer coisa</h2>
+        <textarea id="entrada" placeholder="Digite aqui..."></textarea>
+        <div class="resultado" id="resultado"></div>
     </div>
 
     <script>
-        const input = document.getElementById('campo');
+        const textarea = document.getElementById('entrada');
+        const resultado = document.getElementById('resultado');
 
-        input.addEventListener('input', function () {
-            // Substitui tudo que não for número por vazio
-            this.value = this.value.replace(/\D/g, '');
+        textarea.addEventListener('input', function () {
+            // Extrai apenas números e mostra no label abaixo
+            const numeros = this.value.replace(/\D/g, '');
+            resultado.textContent = numeros;
         });
     </script>
 </body>
